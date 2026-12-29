@@ -1,6 +1,6 @@
 {
   "solution": {
-    "path": "GpxViewer2.sln",
+    "path": "GpxViewer2.slnx",
     "projects": [
       "src\\GpxViewer2.ExceptionViewer\\GpxViewer2.ExceptionViewer.csproj",
       "src\\GpxViewer2.Tests\\GpxViewer2.Tests.csproj",
