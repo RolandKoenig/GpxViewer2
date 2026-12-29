@@ -24,7 +24,7 @@ updates:
       interval: "weekly"
       day: "wednesday"
     ignore:
-      - dependency-name: "Avalonia.Svg.Skia"
+      - dependency-name: "Svg.Controls.Skia.Avalonia"
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"

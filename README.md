@@ -18,7 +18,7 @@ GPXviewer is based on .Net 10 and the UI framework [Avalonia](https://github.com
 
 Furthermore the project is based on following technologies / projects:
  - [CommunityToolkit](https://github.com/CommunityToolkit/dotnet): .NET Community Toolkit is a collection of helpers and APIs that work for all .NET developers and are agnostic of any specific UI platform
- - [Icons.Avalonia](https://github.com/Projektanker/Icons.Avalonia): A library to easily display icons in an Avalonia App
+ - [Optris.Icons.Avalonia](https://github.com/Optris/Optris.Icons.Avalonia): A library to easily display icons in an Avalonia App
  - [Live-Charts2](https://github.com/beto-rodriguez/LiveCharts2): Simple, flexible, interactive & powerful charts, maps and gauges for .NET
  - [Mapsui](https://github.com/Mapsui/Mapsui): Mapsui is a .NET Map component for Avalonia, WPF and many more platforms
  - [NSubstitube](https://github.com/nsubstitute/NSubstitute): A friendly substitute for .NET mocking libraries

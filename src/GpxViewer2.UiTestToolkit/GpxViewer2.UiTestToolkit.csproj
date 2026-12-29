@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <ItemGroup>
-        <PackageReference Include="Avalonia" Version="11.3.24" />
-        <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.13" />
-        <PackageReference Include="Avalonia.Headless" Version="11.3.24" />
+        <PackageReference Include="Avalonia" Version="12.2.2" />
+        <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+        <PackageReference Include="Avalonia.Headless" Version="12.2.2" />
     </ItemGroup>
 </Project>

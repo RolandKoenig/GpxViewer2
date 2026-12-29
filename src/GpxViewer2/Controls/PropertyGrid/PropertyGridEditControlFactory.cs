@@ -41,8 +41,10 @@ public class PropertyGridEditControlFactory
     {
         var ctrlCheckBox = new CheckBox();
         ctrlCheckBox[!ToggleButton.IsCheckedProperty] = new Binding(
-            nameof(ConfigurablePropertyRuntime.ValueAccessor),
-            BindingMode.TwoWay);
+            nameof(ConfigurablePropertyRuntime.ValueAccessor))
+        {
+            Mode = BindingMode.TwoWay
+        };
         ctrlCheckBox.HorizontalAlignment = HorizontalAlignment.Left;
         ctrlCheckBox.IsEnabled = !property.IsReadOnly;
         return ctrlCheckBox;
@@ -55,8 +57,10 @@ public class PropertyGridEditControlFactory
     {
         var ctrlTextBox = new TextBox();
         ctrlTextBox[!TextBox.TextProperty] = new Binding(
-            nameof(ConfigurablePropertyRuntime.ValueAccessor),
-            BindingMode.TwoWay);
+            nameof(ConfigurablePropertyRuntime.ValueAccessor))
+        {
+            Mode = BindingMode.TwoWay
+        };
         ctrlTextBox.Width = double.NaN;
         ctrlTextBox.HorizontalAlignment = HorizontalAlignment.Stretch;
         ctrlTextBox.IsReadOnly = property.IsReadOnly;
@@ -76,8 +80,10 @@ public class PropertyGridEditControlFactory
             ctrlComboBox.Items.Add(actMember);
         }
         ctrlComboBox[!SelectingItemsControl.SelectedItemProperty] = new Binding(
-            nameof(ConfigurablePropertyRuntime.ValueAccessor),
-            BindingMode.TwoWay);
+            nameof(ConfigurablePropertyRuntime.ValueAccessor))
+        {
+            Mode = BindingMode.TwoWay
+        };
         ctrlComboBox.Width = double.NaN;
         ctrlComboBox.HorizontalAlignment = HorizontalAlignment.Stretch;
         ctrlComboBox.IsEnabled = !property.IsReadOnly;
