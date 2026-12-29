@@ -1,0 +1,197 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:i="https://github.com/projektanker/icons.avalonia"
+             xmlns:v="local-application-views"
+             xmlns:c="local-application-common"
+             mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="450"
+             x:Class="RolandK.GpxViewer2.Views.RouteSelectionView"
+             x:DataType="v:RouteSelectionViewModel"
+             d:DataContext="{x:Static v:RouteSelectionViewModel.EmptyViewModel}">
+    
+    <!-- Color for 'IsTopRoute' star icon -->
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="StarBackgroundBrush" 
+                                     Color="#DDDD00" /> 
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="StarBackgroundBrush" 
+                                     Color="DarkGoldenrod" /> 
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
+    <!-- Optimizes ScrollViewer sizing within TreeView 
+         (expanded ScrollBar hides information behind it in default styling) -->
+    <UserControl.Styles>
+        <Style Selector=":is(Control).RouteDetailSelection">
+            <Style Selector="^ Track:horizontal > Thumb">
+                <Setter Property="Height" Value="8" />
+            </Style>
+            <Style Selector="^ Track:vertical > Thumb">
+                <Setter Property="Width" Value="8" />
+            </Style>
+            <Style Selector="^ ScrollContentPresenter">
+                <Setter Property="Margin" Value="0,0,10,10" />
+            </Style>
+        </Style>
+    </UserControl.Styles>
+    
+    <DockPanel LastChildFill="True">
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Command="{Binding Path=LoadGpxFileCommand}"
+                      ToolTip.Tip="Load GPX-File">
+                <MenuItem.Header>
+                    <i:Icon Value="fa-file-import"/>
+                </MenuItem.Header>
+            </MenuItem>
+            <MenuItem Command="{Binding Path=LoadGpxDirectoryCommand}"
+                      ToolTip.Tip="Load Directory">
+                <MenuItem.Header>
+                    <i:Icon Value="fa-folder-open"/>
+                </MenuItem.Header>
+            </MenuItem>
+            
+            <MenuItem Header="|"
+                      IsHitTestVisible="False" />
+            
+            <MenuItem ToolTip.Tip="Save">
+                <MenuItem.Header>
+                    <i:Icon Value="fa-save"/>
+                </MenuItem.Header>
+                <MenuItem Command="{Binding Path=SaveSelectedNodesCommand}"
+                          Header="Save Selection" />
+                <MenuItem Command="{Binding Path=SaveAllNodesCommand}"
+                          Header="Save All" />
+            </MenuItem>
+            
+            <MenuItem Header="|"
+                      IsHitTestVisible="False" />
+            
+            <MenuItem Command="{Binding Path=ZoomToSelectedNodesCommand}"
+                      ToolTip.Tip="Zoom to nodes">
+                <MenuItem.Header>
+                    <i:Icon Value="fa-magnifying-glass-location"/>
+                </MenuItem.Header>
+            </MenuItem>
+            
+            <MenuItem Header="|"
+                      IsHitTestVisible="False" />
+            
+            <MenuItem Command="{Binding Path=CloseNodesCommand}"
+                      ToolTip.Tip="Close">
+                <MenuItem.Header>
+                    <i:Icon Value="fa-circle-xmark"/>
+                </MenuItem.Header>
+            </MenuItem>
+        </Menu>
+        
+        <TreeView x:Name="CtrlNodeTree"
+                  Classes="RouteDetailSelection"
+                  SelectionMode="Multiple"
+                  SelectionChanged="OnCtrlNodeTree_SelectionChanged"
+                  ItemsSource="{Binding Path=Nodes}"
+                  DoubleTapped="OnTreeView_DoubleTabbed"
+                  Grid.IsSharedSizeScope="True">
+            <TreeView.DataTemplates>
+                <TreeDataTemplate DataType="{x:Type v:RouteSelectionNode}"
+                                  ItemsSource="{Binding Path=ChildNodes}">
+                    <Grid ToolTip.Tip="{Binding Path=TooltipText}"
+                          Background="#01000000">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="C1" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="C2" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="C3" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="C4" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="C5" />
+                        </Grid.ColumnDefinitions>
+
+                        <i:Icon Grid.Column="0"
+                                Value="fa-folder"
+                                IsVisible="{Binding Path=IsDirectory}"
+                                VerticalAlignment="Center">
+                          <i:Icon.RenderTransform>
+                            <ScaleTransform ScaleX="0.8"
+                                            ScaleY="0.8" />
+                          </i:Icon.RenderTransform>
+                        </i:Icon>
+                        <i:Icon Grid.Column="0"
+                                Value="fa-star"
+                                Foreground="{DynamicResource StarBackgroundBrush}"
+                                IsVisible="{Binding Path=IsTopTourVisible}" 
+                                VerticalAlignment="Center">
+                            <i:Icon.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform ScaleX="1.3"
+                                                    ScaleY="1.3" />
+                                    <TranslateTransform Y="-1" />
+                                </TransformGroup>
+                            </i:Icon.RenderTransform>
+                        </i:Icon>
+                        <i:Icon Grid.Column="0"
+                                Value="fa-check"
+                                IsVisible="{Binding Path=IsTourFinishedVisible}"
+                                VerticalAlignment="Center">
+                            <i:Icon.RenderTransform>
+                                <ScaleTransform ScaleX="0.8"
+                                                ScaleY="0.8" />
+                            </i:Icon.RenderTransform>
+                        </i:Icon>
+                        <i:Icon Grid.Column="0"
+                                Value="fa-location-crosshairs"
+                                IsVisible="{Binding Path=IsTourPlannedVisible}"
+                                VerticalAlignment="Center">
+                            <i:Icon.RenderTransform>
+                                <ScaleTransform ScaleX="0.8"
+                                                ScaleY="0.8" />
+                            </i:Icon.RenderTransform>
+                        </i:Icon>
+                        
+                        <TextBlock Grid.Column="2" 
+                                   Text="{Binding Path=NodeText}"
+                                   VerticalAlignment="Center"/>
+                        
+                        <StackPanel Grid.Column="4"
+                                    Orientation="Horizontal"
+                                    IsVisible="{Binding Path=HasAssociatedTour}"
+                                    VerticalAlignment="Center">
+                            <i:Icon Value="fa-route"
+                                    Margin="0,0,2,0"/>
+                            <TextBlock Text="{Binding Path=DistanceKm, StringFormat=N1}" />
+                            <TextBlock Text="km" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="6"
+                                    Orientation="Horizontal"
+                                    IsVisible="{Binding Path=HasAssociatedTour}">
+                            <i:Icon Value="fa-arrow-up"
+                                    Margin="0,0,2,0"/>
+                            <TextBlock Text="{Binding Path=ElevationUpMeters, StringFormat=N0}" />
+                            <TextBlock Text="m" />
+                        </StackPanel>
+                        
+                        <StackPanel Grid.Column="8"
+                                    Orientation="Horizontal"
+                                    IsVisible="{Binding Path=HasAssociatedTour}">
+                            <i:Icon Value="fa-arrow-down"
+                                    Margin="0,0,2,0"/>
+                            <TextBlock Text="{Binding Path=ElevationDownMeters, StringFormat=N0}" />
+                            <TextBlock Text="m" />
+                        </StackPanel>
+                    </Grid>
+                    
+                    
+                </TreeDataTemplate>
+            </TreeView.DataTemplates>
+        </TreeView>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:mapsui="clr-namespace:Mapsui.UI.Avalonia;assembly=Mapsui.UI.Avalonia"
+             xmlns:v="local-application-views"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="RolandK.GpxViewer2.Views.MapView"
+             x:DataType="v:MapViewModel"
+             d:DataContext="{x:Static v:MapViewModel.EmptyViewModel}">
+    <UserControl.Styles>
+        <StyleInclude Source="MapViewStyles.axaml" />
+    </UserControl.Styles>
+    
+    <Panel>
+        <mapsui:MapControl x:Name="CtrlMap"
+                           UseContinuousMouseWheelZoom="True"
+                           ContinuousMouseWheelZoomStepSize="0.2"
+                           PointerPressed="OnCtrlMap_PointerPressed"
+                           PointerReleased="OnCtrlMap_PointerReleased"
+                           PointerMoved="OnCtrlMap_PointerMoved"
+                           DoubleTapped="OnCtrlMap_DoubleTapped"/>
+        
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top">
+            <Button Content="Zoom out"
+                    Command="{Binding Path=ZoomOutCommand}" />
+            <Button Content="Zoom to selection"
+                    Command="{Binding Path=ZoomToSelectionCommand}" />
+        </StackPanel>
+        
+    </Panel>
+</UserControl>
