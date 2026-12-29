@@ -1,0 +1,12 @@
+{
+  "solution": {
+    "path": "RolandK.GpxViewer2.slnx",
+    "projects": [
+      "src\\RolandK.GpxViewer2.ExceptionViewer\\RolandK.GpxViewer2.ExceptionViewer.csproj",
+      "src\\RolandK.GpxViewer2.Tests\\RolandK.GpxViewer2.Tests.csproj",
+      "src\\RolandK.GpxViewer2.UiTests\\RolandK.GpxViewer2.UiTests.csproj",
+      "src\\RolandK.GpxViewer2.UiTestToolkit\\RolandK.GpxViewer2.UiTestToolkit.csproj",
+      "src\\RolandK.GpxViewer2\\RolandK.GpxViewer2.csproj"
+    ]
+  }
+}

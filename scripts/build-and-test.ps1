@@ -1,6 +1,6 @@
 # Common cleanup
-dotnet clean "../GpxViewer2.core.slnf"
+dotnet clean "../RolandK.GpxViewer2.core.slnf"
 
 # Build and test
-dotnet build -c Debug "../GpxViewer2.core.slnf"
-dotnet test -c Debug "../GpxViewer2.core.slnf"
+dotnet build -c Debug "../RolandK.GpxViewer2.core.slnf"
+dotnet test -c Debug "../RolandK.GpxViewer2.core.slnf"
