@@ -1,4 +1,5 @@
 ﻿using RolandK.GpxViewer2.Model;
+using RolandK.GpxViewer2.Util;
 using RolandK.GpxViewer2.ValueObjects;
 using RolandK.Formats.Gpx;
 
@@ -88,7 +89,9 @@ namespace RolandK.GpxViewer2.Services.GpxFileStore
             }
 
             await Task.Factory.StartNew(
-                () => GpxFile.Save(_gpxFile.RawGpxFile, this.FilePath.Path));
+                () => SafeFileWriter.Write(
+                    this.FilePath.Path,
+                    tempPath => GpxFile.Save(_gpxFile.RawGpxFile, tempPath)));
             _gpxFile.ContentsChanged = false;
         }
 
