@@ -5,11 +5,11 @@ namespace RolandK.GpxViewer2.Tests.Views.ElevationProfile;
 public class ElevationProfileAxisTests
 {
     [Theory]
-    [InlineData(-10, 3000)]
-    [InlineData(0, 3000)]
-    [InlineData(800, 3000)]
-    [InlineData(3000, 3000)]
-    [InlineData(3000.1, 3500)]
+    [InlineData(-10, 1000)]
+    [InlineData(0, 1000)]
+    [InlineData(800, 1000)]
+    [InlineData(1000, 1000)]
+    [InlineData(1000.1, 1500)]
     [InlineData(3120, 3500)]
     [InlineData(3500, 3500)]
     [InlineData(8848, 9000)]
@@ -24,7 +24,7 @@ public class ElevationProfileAxisTests
     [InlineData(200, new double[] { 0, 500, 1000, 1500, 2000, 2500, 3000 })]
     public void CreateForElevation_ShouldAdaptTicksToAvailableSpace(double pixels, double[] expectedTicks)
     {
-        Assert.Equal(expectedTicks, ElevationProfileAxis.CreateForElevation(800, pixels, 30).Ticks);
+        Assert.Equal(expectedTicks, ElevationProfileAxis.CreateForElevation(3000, pixels, 30).Ticks);
     }
 
     [Fact]

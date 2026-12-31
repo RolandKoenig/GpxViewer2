@@ -14,7 +14,7 @@ Clarified:
 | Look | 3px SteelBlue line with a semi-transparent SteelBlue fill down to the X-axis |
 
 Defaults chosen for details the issue leaves open (please object if you disagree):
- - **Y-axis above 3000 m:** the maximum is rounded up to the next full 500 m (3120 m -> 3500 m)
+ - **Y-axis above 1000 m:** the maximum is rounded up to the next full 500 m (3120 m -> 3500 m)
  - **Elevations below 0 m:** clipped at the X-axis, because the axis start is fixed at 0. The tooltip shows the real value
  - **X-axis maximum:** exactly the tour distance, not rounded up. Labels are at round values (e.g. 0, 5, 10 km)
  - **No tour or multiple tours selected:** the diagram area stays empty
@@ -42,7 +42,7 @@ New files in `src/RolandK.GpxViewer2/Views/ElevationProfile/` (same pattern as `
  - `FindNearestPoint` uses a binary search, as recorded tracks can have many thousands of points
 
 ### 2. Axis calculation
- - Y: 0 to `max(3000, highest elevation rounded up to the next 500)`
+ - Y: 0 to `max(1000, highest elevation rounded up to the next 500)`
  - X: 0 to `TotalDistanceKm`. A distance of 0 must not lead to a division by zero
  - Fewer ticks when there is little space (the area is resizable by a `GridSplitter`)
  - Decimals of X labels follow the tick step (e.g. `0.5 km` on short tours)
@@ -75,7 +75,7 @@ New files in `src/RolandK.GpxViewer2/Views/ElevationProfile/` (same pattern as `
 ### 7. Tests
 Unit tests in `RolandK.GpxViewer2.Tests/Views/ElevationProfile/`:
  - `ElevationProfileDataTests`: accumulated distance, total equals `DistanceKm` with multiple segments, missing elevation at start / middle / end, no elevation at all, empty segment, nearest point (between points, before the first, after the last)
- - `ElevationProfileAxisTests`: maximum is 3000 for low tours, exactly 3000, above 3000, tick count for small and large sizes, very short and very long distances, distance 0
+ - `ElevationProfileAxisTests`: maximum is 1000 for low tours, exactly 1000, above 1000, tick count for small and large sizes, very short and very long distances, distance 0
 
 UI tests (headless) in `RolandK.GpxViewer2.UiTests/Tests/ElevationProfileControlTests.cs`:
  - Renders without exception: no data, no elevation, very small size

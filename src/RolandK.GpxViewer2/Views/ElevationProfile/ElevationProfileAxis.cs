@@ -5,7 +5,7 @@ namespace RolandK.GpxViewer2.Views.ElevationProfile;
 /// </summary>
 public class ElevationProfileAxis
 {
-    private const double MIN_ELEVATION_RANGE_M = 3000;
+    private const double MIN_ELEVATION_RANGE_M = 1000;
     private const double ELEVATION_RANGE_STEP_M = 500;
     private const int MAX_DECIMALS = 15;
 
