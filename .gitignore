@@ -214,3 +214,4 @@ BundleArtifacts/
 ignoreforgit/
 logs/
 .DS_Store
+AvaloniaLicense.local.props

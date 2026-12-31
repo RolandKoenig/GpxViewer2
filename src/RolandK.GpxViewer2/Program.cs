@@ -60,6 +60,9 @@ public static class Program
             .UsePlatformDetect()
             .WithInterFont()
             .LogToTrace()
+#if DEBUG
+            .WithDeveloperTools()
+#endif
             .UseDependencyInjection(services =>
             {
                 // Services

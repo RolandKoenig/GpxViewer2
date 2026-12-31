@@ -1,8 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="../../AvaloniaLicense.local.props"
+            Condition="Exists('../../AvaloniaLicense.local.props')"/>
+    
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
         <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
-        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
         <ApplicationIcon>..\..\assets\GPXviewer.ico</ApplicationIcon>
         <AssemblyName>RolandK GPXviewer 2</AssemblyName>
     </PropertyGroup>
@@ -24,6 +26,15 @@
         <PackageReference Include="RolandK.Formats.Gpx" Version="1.0.1" />
         <PackageReference Include="RolandK.InProcessMessaging" Version="1.0.3" />
         <PackageReference Include="Svg.Controls.Skia.Avalonia" Version="12.0.0.13" />
+        <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+            <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+            <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="AvaloniaUI.DiagnosticsSupport.HotReload" Version="1.0.0"
+                          Condition="Exists('../../AvaloniaLicense.local.props')">
+            <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+            <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+        </PackageReference>
     </ItemGroup>
     
     <ItemGroup>
