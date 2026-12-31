@@ -8,9 +8,9 @@ using NSubstitute.ClearExtensions;
 using RolandK.AvaloniaExtensions.DependencyInjection;
 
 [assembly: AvaloniaTestApplication(
-    typeof(RolandK.GpxViewer2.UiTests.TestApp))]
+    typeof(RolandK.GpxViewer2.Tests.TestApp))]
 
-namespace RolandK.GpxViewer2.UiTests;
+namespace RolandK.GpxViewer2.Tests;
 
 public static class TestApp
 {

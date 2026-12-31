@@ -6,7 +6,7 @@ using RolandK.Formats.Gpx;
 using RolandK.GpxViewer2.Model;
 using RolandK.GpxViewer2.Views.ElevationProfile;
 
-namespace RolandK.GpxViewer2.UiTests.Tests;
+namespace RolandK.GpxViewer2.Tests.Views.ElevationProfile;
 
 public class ElevationProfileControlTests
 {

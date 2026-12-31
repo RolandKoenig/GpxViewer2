@@ -4,7 +4,7 @@ using RolandK.GpxViewer2.UiTestToolkit.Actions;
 using RolandK.GpxViewer2.UiTestToolkit.Locators;
 using NSubstitute;
 
-namespace RolandK.GpxViewer2.UiTests.Tests;
+namespace RolandK.GpxViewer2.Tests;
 
 public class MainWindowTests
 {
