@@ -52,6 +52,22 @@ public class ElevationProfileDataTests
         Assert.Equal(4 * STEP_KM, data.TotalDistanceKm, 6);
     }
 
+    [Theory]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    [InlineData(double.NegativeInfinity)]
+    public void FromTour_ShouldSkipPointsWithNonFiniteElevation_ButCountTheirDistance(double elevation)
+    {
+        // Act
+        var data = ElevationProfileData.FromTour(
+            CreateTour([(0, 100), (1, elevation), (2, 200), (3, elevation)]));
+
+        // Assert
+        AssertPoints(Assert.Single(data.Segments), (0, 100), (2, 200));
+        Assert.Equal(3 * STEP_KM, data.TotalDistanceKm, 6);
+        Assert.Equal(200, data.MaxElevationM);
+    }
+
     [Fact]
     public void FromTour_ShouldHaveNoPoints_WhenThereIsNoElevation()
     {

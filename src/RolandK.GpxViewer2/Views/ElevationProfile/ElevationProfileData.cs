@@ -51,9 +51,9 @@ public class ElevationProfileData
                     distanceM += GeoCalculator.CalculateDistanceMeters(actSegment.Points[loop - 1], actPoint);
                 }
 
-                if (actPoint.Elevation is { } elevation)
+                if (actPoint.Elevation is { } elevation && double.IsFinite(elevation))
                 {
-                    profilePoints.Add(new ElevationProfilePoint(distanceM / 1000.0, (double)elevation));
+                    profilePoints.Add(new ElevationProfilePoint(distanceM / 1000.0, elevation));
                 }
             }
 
