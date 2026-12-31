@@ -1,5 +1,6 @@
 using RolandK.GpxViewer2.Model;
 using RolandK.GpxViewer2.Model.GpxXmlExtensions;
+using Mapsui.Layers;
 using Mapsui.Projections;
 using Mapsui.Styles;
 using NetTopologySuite.Geometries;
@@ -64,13 +65,23 @@ public static class GpxRenderingHelper
     };
 
     /// <summary>
-    /// Direction arrows are hidden when zoomed out further than this resolution (world units per pixel).
+    /// Direction arrows and start / destination markers are hidden when zoomed out further than this resolution (world units per pixel).
     /// </summary>
-    private const double DIRECTION_ARROW_MAX_RESOLUTION = 100;
+    private const double SELECTION_DETAILS_MAX_RESOLUTION = 80;
 
     private static readonly IStyle _directionArrowStyle = new DirectionArrowStyle
     {
-        MaxVisible = DIRECTION_ARROW_MAX_RESOLUTION
+        MaxVisible = SELECTION_DETAILS_MAX_RESOLUTION
+    };
+
+    private static readonly IStyle _startMarkerStyle = new TourMarkerStyle(TourMarkerType.Start)
+    {
+        MaxVisible = SELECTION_DETAILS_MAX_RESOLUTION
+    };
+
+    private static readonly IStyle _destinationMarkerStyle = new TourMarkerStyle(TourMarkerType.Destination)
+    {
+        MaxVisible = SELECTION_DETAILS_MAX_RESOLUTION
     };
 
     public static LineString? GpxWaypointsToMapsuiGeometry(
@@ -110,6 +121,36 @@ public static class GpxRenderingHelper
     public static IStyle CreateDirectionArrowStyle()
     {
         return _directionArrowStyle;
+    }
+
+    /// <summary>
+    /// Creates markers for the start and the destination of the whole tour (not for each segment).
+    /// </summary>
+    public static IReadOnlyList<PointFeature> CreateMarkerFeaturesForTour(LoadedGpxFileTourInfo tour)
+    {
+        // Segments with less than two points are not visible on the map
+        var visibleSegments = tour.Segments
+            .Where(x => x.Points.Count >= 2)
+            .ToArray();
+        if (visibleSegments.Length == 0)
+        {
+            return [];
+        }
+
+        return
+        [
+            CreateMarkerFeature(visibleSegments[^1].Points[^1], _destinationMarkerStyle),
+            CreateMarkerFeature(visibleSegments[0].Points[0], _startMarkerStyle)
+        ];
+    }
+
+    private static PointFeature CreateMarkerFeature(GpxWaypoint waypoint, IStyle style)
+    {
+        var (x, y) = SphericalMercator.FromLonLat(waypoint.Longitude, waypoint.Latitude);
+        return new PointFeature(x, y)
+        {
+            Styles = [style]
+        };
     }
 
     public static IStyle CreateLineStringStyleForTour(LoadedGpxFileTourInfo tour)
