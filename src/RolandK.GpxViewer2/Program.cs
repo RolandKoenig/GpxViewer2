@@ -28,6 +28,10 @@ public static class Program
         try
         {
             BuildAvaloniaApp(args)
+#if DEBUG
+                // Only attached here because UI tests set up the application multiple times per process
+                .WithDeveloperTools()
+#endif
                 .StartWithClassicDesktopLifetime(args);
             return 0;
         }
@@ -60,9 +64,6 @@ public static class Program
             .UsePlatformDetect()
             .WithInterFont()
             .LogToTrace()
-#if DEBUG
-            .WithDeveloperTools()
-#endif
             .UseDependencyInjection(services =>
             {
                 // Services

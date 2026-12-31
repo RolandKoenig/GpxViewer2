@@ -69,12 +69,12 @@ public class DirectionArrowStyleRenderer : ISkiaStyleRenderer
     /// </summary>
     private static SKPath CreateArrowPath()
     {
-        var result = new SKPath();
-        result.MoveTo(7, 0);
-        result.LineTo(-5, -5.5f);
-        result.LineTo(-2, 0);
-        result.LineTo(-5, 5.5f);
-        result.Close();
-        return result;
+        using var builder = new SKPathBuilder();
+        builder.MoveTo(7, 0);
+        builder.LineTo(-5, -5.5f);
+        builder.LineTo(-2, 0);
+        builder.LineTo(-5, 5.5f);
+        builder.Close();
+        return builder.Detach();
     }
 }

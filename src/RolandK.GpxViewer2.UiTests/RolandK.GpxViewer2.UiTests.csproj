@@ -1,4 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="../../AvaloniaLicense.local.props"
+            Condition="Exists('../../AvaloniaLicense.local.props')"/>
+    
     <PropertyGroup>
         <OutputType>Exe</OutputType>
         <IsPackable>false</IsPackable>
