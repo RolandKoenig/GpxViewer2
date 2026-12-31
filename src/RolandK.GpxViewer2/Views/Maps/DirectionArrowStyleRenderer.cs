@@ -32,7 +32,7 @@ public class DirectionArrowStyleRenderer : ISkiaStyleRenderer
     };
 
     // Geometries are replaced when the detail level changes, old entries get garbage collected then
-    private readonly ConditionalWeakTable<LineString, DirectionArrowPath> _pathCache = new();
+    private readonly ConditionalWeakTable<LineString, DirectionArrowPlacer> _arrowPlacerCache = new();
 
     /// <inheritdoc />
     public bool Draw(
@@ -44,8 +44,8 @@ public class DirectionArrowStyleRenderer : ISkiaStyleRenderer
             return false;
         }
 
-        var path = _pathCache.GetValue(lineString, static x => new DirectionArrowPath(x.Coordinates));
-        foreach (var arrow in path.GetArrows(viewport.Resolution, viewport.ToExtent()))
+        var arrowPlacer = _arrowPlacerCache.GetValue(lineString, static x => new DirectionArrowPlacer(x.Coordinates));
+        foreach (var arrow in arrowPlacer.GenerateArrows(viewport.Resolution, viewport.ToExtent()))
         {
             var (x, y) = viewport.WorldToScreenXY(arrow.X, arrow.Y);
             var (targetX, targetY) = viewport.WorldToScreenXY(

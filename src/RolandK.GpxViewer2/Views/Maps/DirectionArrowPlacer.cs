@@ -6,7 +6,7 @@ namespace RolandK.GpxViewer2.Views.Maps;
 /// <summary>
 /// Calculates positions and directions of arrows along a line.
 /// </summary>
-public class DirectionArrowPath
+public class DirectionArrowPlacer
 {
     private const double MIN_SPACING_PIXELS = 100;
     private const double MIN_LINE_LENGTH_PIXELS = 40;
@@ -15,17 +15,17 @@ public class DirectionArrowPath
     // small zigzags in recorded tracks don't lead to wrong arrow directions.
     private const double DIRECTION_WINDOW_PIXELS = 8;
 
-    private readonly Coordinate[] _coordinates;
-    private readonly double[] _distances;
+    private readonly Coordinate[] _lineCoordinates;
+    private readonly double[] _distancesBetweenCoordinates;
 
-    public DirectionArrowPath(Coordinate[] coordinates)
+    public DirectionArrowPlacer(Coordinate[] lineCoordinates)
     {
-        _coordinates = coordinates;
+        _lineCoordinates = lineCoordinates;
 
-        _distances = new double[coordinates.Length];
-        for (var loop = 1; loop < coordinates.Length; loop++)
+        _distancesBetweenCoordinates = new double[lineCoordinates.Length];
+        for (var loop = 1; loop < lineCoordinates.Length; loop++)
         {
-            _distances[loop] = _distances[loop - 1] + coordinates[loop - 1].Distance(coordinates[loop]);
+            _distancesBetweenCoordinates[loop] = _distancesBetweenCoordinates[loop - 1] + lineCoordinates[loop - 1].Distance(lineCoordinates[loop]);
         }
     }
 
@@ -34,16 +34,16 @@ public class DirectionArrowPath
     /// </summary>
     /// <param name="resolution">World units per pixel.</param>
     /// <param name="visibleExtent">The visible area in world coordinates.</param>
-    public IEnumerable<DirectionArrow> GetArrows(double resolution, MRect visibleExtent)
+    public IEnumerable<DirectionArrow> GenerateArrows(double resolution, MRect visibleExtent)
     {
-        if ((_coordinates.Length < 2) ||
+        if ((_lineCoordinates.Length < 2) ||
             !double.IsFinite(resolution) ||
             (resolution <= 0))
         {
             yield break;
         }
 
-        var totalLength = _distances[^1];
+        var totalLength = _distancesBetweenCoordinates[^1];
         if (totalLength < MIN_LINE_LENGTH_PIXELS * resolution)
         {
             yield break;
@@ -100,18 +100,18 @@ public class DirectionArrowPath
 
     private (double X, double Y) GetPosition(double distance)
     {
-        distance = Math.Clamp(distance, 0, _distances[^1]);
+        distance = Math.Clamp(distance, 0, _distancesBetweenCoordinates[^1]);
 
-        var index = Array.BinarySearch(_distances, distance);
+        var index = Array.BinarySearch(_distancesBetweenCoordinates, distance);
         if (index >= 0)
         {
-            return (_coordinates[index].X, _coordinates[index].Y);
+            return (_lineCoordinates[index].X, _lineCoordinates[index].Y);
         }
 
         var endIndex = ~index;
-        var start = _coordinates[endIndex - 1];
-        var end = _coordinates[endIndex];
-        var factor = (distance - _distances[endIndex - 1]) / (_distances[endIndex] - _distances[endIndex - 1]);
+        var start = _lineCoordinates[endIndex - 1];
+        var end = _lineCoordinates[endIndex];
+        var factor = (distance - _distancesBetweenCoordinates[endIndex - 1]) / (_distancesBetweenCoordinates[endIndex] - _distancesBetweenCoordinates[endIndex - 1]);
         return (
             start.X + (end.X - start.X) * factor,
             start.Y + (end.Y - start.Y) * factor);
