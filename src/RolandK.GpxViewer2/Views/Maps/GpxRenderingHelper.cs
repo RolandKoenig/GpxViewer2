@@ -63,7 +63,15 @@ public static class GpxRenderingHelper
         }
     };
 
-    private static readonly IStyle _directionArrowStyle = new DirectionArrowStyle();
+    /// <summary>
+    /// Direction arrows are hidden when zoomed out further than this resolution (world units per pixel).
+    /// </summary>
+    private const double DIRECTION_ARROW_MAX_RESOLUTION = 100;
+
+    private static readonly IStyle _directionArrowStyle = new DirectionArrowStyle
+    {
+        MaxVisible = DIRECTION_ARROW_MAX_RESOLUTION
+    };
 
     public static LineString? GpxWaypointsToMapsuiGeometry(
         this IReadOnlyList<GpxWaypoint> waypoints,
@@ -99,15 +107,12 @@ public static class GpxRenderingHelper
         return _lineStringStyles[lineStringType];
     }
 
-    /// <summary>
-    /// Creates all styles for the given tour: The line itself and the direction arrows on top.
-    /// </summary>
-    public static IStyle[] CreateStylesForTour(LoadedGpxFileTourInfo tour)
+    public static IStyle CreateDirectionArrowStyle()
     {
-        return [CreateLineStringStyleForTour(tour), _directionArrowStyle];
+        return _directionArrowStyle;
     }
 
-    private static IStyle CreateLineStringStyleForTour(LoadedGpxFileTourInfo tour)
+    public static IStyle CreateLineStringStyleForTour(LoadedGpxFileTourInfo tour)
     {
         var lineStringType = tour.RawTourExtensionData.State switch
         {

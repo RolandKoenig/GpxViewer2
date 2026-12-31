@@ -33,6 +33,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
 
     private MemoryLayer _lineStringLayerForAll;
     private MemoryLayer _lineStringLayerForSelection;
+    private MemoryLayer _directionArrowLayerForSelection;
 
     private DateTimeOffset _lastPointerPressTimestamp = DateTimeOffset.MinValue;
 
@@ -60,10 +61,12 @@ public partial class MapView : MvvmUserControl, IMapsViewService
 
         _lineStringLayerForAll = new MemoryLayer();
         _lineStringLayerForSelection = new MemoryLayer();
+        _directionArrowLayerForSelection = new MemoryLayer() { Style = null };
 
         this.CtrlMap.Map.Layers.Add(OpenStreetMap.CreateTileLayer());
         this.CtrlMap.Map.Layers.Add(_lineStringLayerForSelection);
         this.CtrlMap.Map.Layers.Add(_lineStringLayerForAll);
+        this.CtrlMap.Map.Layers.Add(_directionArrowLayerForSelection);
         this.CtrlMap.Map.Navigator.RotationLock = true;
 
         this.CtrlMap.Map.Navigator.ViewportChanged += this.OnCtrlMap_Navigator_OnViewportChanged;
@@ -100,7 +103,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                     var result = new GeometryFeatureWithMetadata()
                     {
                         Geometry = actSegment.Points.GpxWaypointsToMapsuiGeometry(this.GetTourPointsToSkip()),
-                        Styles = GpxRenderingHelper.CreateStylesForTour(actSegment.Tour),
+                        Styles = new[] { GpxRenderingHelper.CreateLineStringStyleForTour(actSegment.Tour) },
                         Tour = actSegment.Tour,
                         Points = actSegment.Points
                     };
@@ -123,7 +126,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 return !existingGpxTours.Contains(feature.Tour);
             })
             .ToArray();
-        _lineStringLayerForSelection.Features = _lineStringLayerForAll.Features
+        _lineStringLayerForSelection.Features = _lineStringLayerForSelection.Features
             .Where(x =>
             {
                 if (x is not GeometryFeatureWithMetadata feature)
@@ -132,6 +135,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 return !existingGpxTours.Contains(feature.Tour);
             })
             .ToArray();
+        this.UpdateDirectionArrows();
 
         this.CtrlMap.RefreshGraphics();
     }
@@ -156,7 +160,10 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 continue;
             }
 
-            featureWithMetadata.Styles = GpxRenderingHelper.CreateStylesForTour(featureWithMetadata.Tour);
+            featureWithMetadata.Styles = new[]
+            {
+                GpxRenderingHelper.CreateLineStringStyleForTour(featureWithMetadata.Tour)
+            };
 
             if (recreateLines)
             {
@@ -178,7 +185,27 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 featureWithMetadata.Geometry =
                     featureWithMetadata.Points.GpxWaypointsToMapsuiGeometry(this.GetTourPointsToSkip());
             }
+
+            this.UpdateDirectionArrows();
         }
+    }
+
+    /// <summary>
+    /// Synchronizes direction arrows with the current selection.
+    /// Arrows have their own layer because selected lines are rendered below all other lines.
+    /// </summary>
+    private void UpdateDirectionArrows()
+    {
+        _directionArrowLayerForSelection.Features = _lineStringLayerForSelection.Features
+            .OfType<GeometryFeatureWithMetadata>()
+            .Select(x => new GeometryFeatureWithMetadata()
+            {
+                Geometry = x.Geometry,
+                Styles = new[] { GpxRenderingHelper.CreateDirectionArrowStyle() },
+                Tour = x.Tour,
+                Points = x.Points
+            })
+            .ToArray();
     }
 
     /// <inheritdoc />
@@ -281,6 +308,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 })
                 .ToArray();
         }
+        this.UpdateDirectionArrows();
 
         this.CtrlMap.RefreshGraphics();
     }
