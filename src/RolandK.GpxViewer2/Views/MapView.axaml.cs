@@ -7,6 +7,7 @@ using Mapsui.Animations;
 using Mapsui.Layers;
 using Mapsui.Manipulations;
 using Mapsui.Nts;
+using Mapsui.Rendering.Skia;
 using Mapsui.Tiling;
 using RolandK.AvaloniaExtensions.Mvvm.Controls;
 using RolandK.AvaloniaExtensions.ViewServices.Base;
@@ -32,6 +33,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
 
     private MemoryLayer _lineStringLayerForAll;
     private MemoryLayer _lineStringLayerForSelection;
+    private MemoryLayer _detailLayerForSelection;
 
     private DateTimeOffset _lastPointerPressTimestamp = DateTimeOffset.MinValue;
 
@@ -48,16 +50,24 @@ public partial class MapView : MvvmUserControl, IMapsViewService
     public event EventHandler<ViewServiceRequestEventArgs>? ViewServiceRequest;
 #pragma warning restore CS0067
 
+    static MapView()
+    {
+        MapRenderer.RegisterStyleRenderer(typeof(DirectionArrowStyle), new DirectionArrowStyleRenderer());
+        MapRenderer.RegisterStyleRenderer(typeof(TourMarkerStyle), new TourMarkerStyleRenderer());
+    }
+
     public MapView()
     {
         this.InitializeComponent();
 
         _lineStringLayerForAll = new MemoryLayer();
         _lineStringLayerForSelection = new MemoryLayer();
+        _detailLayerForSelection = new MemoryLayer() { Style = null };
 
         this.CtrlMap.Map.Layers.Add(OpenStreetMap.CreateTileLayer());
         this.CtrlMap.Map.Layers.Add(_lineStringLayerForSelection);
         this.CtrlMap.Map.Layers.Add(_lineStringLayerForAll);
+        this.CtrlMap.Map.Layers.Add(_detailLayerForSelection);
         this.CtrlMap.Map.Navigator.RotationLock = true;
 
         this.CtrlMap.Map.Navigator.ViewportChanged += this.OnCtrlMap_Navigator_OnViewportChanged;
@@ -117,7 +127,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 return !existingGpxTours.Contains(feature.Tour);
             })
             .ToArray();
-        _lineStringLayerForSelection.Features = _lineStringLayerForAll.Features
+        _lineStringLayerForSelection.Features = _lineStringLayerForSelection.Features
             .Where(x =>
             {
                 if (x is not GeometryFeatureWithMetadata feature)
@@ -126,6 +136,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 return !existingGpxTours.Contains(feature.Tour);
             })
             .ToArray();
+        this.UpdateSelectionDetails();
 
         this.CtrlMap.RefreshGraphics();
     }
@@ -175,7 +186,38 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 featureWithMetadata.Geometry =
                     featureWithMetadata.Points.GpxWaypointsToMapsuiGeometry(this.GetTourPointsToSkip());
             }
+
+            this.UpdateSelectionDetails();
         }
+    }
+
+    /// <summary>
+    /// Synchronizes direction arrows and start / destination markers with the current selection.
+    /// They have their own layer because selected lines are rendered below all other lines.
+    /// </summary>
+    private void UpdateSelectionDetails()
+    {
+        var selectedFeatures = _lineStringLayerForSelection.Features
+            .OfType<GeometryFeatureWithMetadata>()
+            .ToArray();
+
+        var arrowFeatures = selectedFeatures
+            .Select(x => new GeometryFeatureWithMetadata()
+            {
+                Geometry = x.Geometry,
+                Styles = new[] { GpxRenderingHelper.CreateDirectionArrowStyle() },
+                Tour = x.Tour,
+                Points = x.Points
+            });
+        var markerFeatures = selectedFeatures
+            .Select(x => x.Tour)
+            .OfType<LoadedGpxFileTourInfo>()
+            .Distinct()
+            .SelectMany(GpxRenderingHelper.CreateMarkerFeaturesForTour);
+
+        _detailLayerForSelection.Features = arrowFeatures
+            .Concat<IFeature>(markerFeatures)
+            .ToArray();
     }
 
     /// <inheritdoc />
@@ -278,6 +320,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 })
                 .ToArray();
         }
+        this.UpdateSelectionDetails();
 
         this.CtrlMap.RefreshGraphics();
     }
