@@ -1,4 +1,5 @@
-﻿using Avalonia.Headless.XUnit;
+﻿using Avalonia.Controls.Chrome;
+using Avalonia.Headless.XUnit;
 using RolandK.GpxViewer2.UiTestToolkit.Actions;
 using RolandK.GpxViewer2.UiTestToolkit.Locators;
 using NSubstitute;
@@ -22,6 +23,20 @@ public class MainWindowTests
         // Assert
         Assert.NotNull(mainWindow.Title);
         Assert.StartsWith(mainWindow.Title, "RolandK GPXviewer 2");
+    }
+
+    [AvaloniaFact]
+    public void MainWindow_hides_only_the_title_of_the_drawn_title_bar()
+    {
+        // Arrange
+        var mainWindow = new MainWindow();
+        mainWindow.Show();
+
+        // Assert
+        // The title is rendered by our own CustomTitleArea
+        Assert.Equal(
+            TitleBarDecorations.All & ~TitleBarDecorations.Title & ~TitleBarDecorations.FullScreenButton,
+            WindowDrawnDecorations.GetTitleBarDecorations(mainWindow));
     }
 
     [AvaloniaTheory]
