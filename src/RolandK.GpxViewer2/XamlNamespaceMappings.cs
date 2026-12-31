@@ -20,3 +20,6 @@
 [assembly: XmlnsDefinition(
     "local-application-views",
     "RolandK.GpxViewer2.Views.RouteSelection")]
+[assembly: XmlnsDefinition(
+    "local-application-views",
+    "RolandK.GpxViewer2.Views.ElevationProfile")]

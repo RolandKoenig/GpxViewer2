@@ -4,12 +4,7 @@ using RolandK.GpxViewer2.Controls;
 using RolandK.GpxViewer2.Messages;
 using RolandK.GpxViewer2.Model;
 using RolandK.GpxViewer2.Util;
-using LiveChartsCore;
-using LiveChartsCore.Defaults;
-using LiveChartsCore.SkiaSharpView;
-using LiveChartsCore.SkiaSharpView.Painting;
-using RolandK.Formats.Gpx;
-using SkiaSharp;
+using RolandK.GpxViewer2.Views.ElevationProfile;
 
 namespace RolandK.GpxViewer2.Views;
 
@@ -20,10 +15,10 @@ public partial class ElevationProfileViewModel : OwnViewModelBase, INavigationTa
     private LoadedGpxFileTourInfo? _selectedTour;
 
     [ObservableProperty]
-    private ISeries[] _series = [];
+    private ElevationProfileData? _profileData;
 
     /// <inheritdoc />
-    public string Title { get; } = "Navigation profile";
+    public string Title { get; } = "Elevation Profile";
 
     /// <inheritdoc />
     public Control CreateViewInstance()
@@ -35,7 +30,7 @@ public partial class ElevationProfileViewModel : OwnViewModelBase, INavigationTa
     {
         if (message.GpxTours.Count != 1)
         {
-            this.Series = [];
+            this.ProfileData = null;
             _selectedTour = null;
             return;
         }
@@ -46,38 +41,6 @@ public partial class ElevationProfileViewModel : OwnViewModelBase, INavigationTa
         }
         _selectedTour = message.GpxTours[0];
 
-        GpxWaypoint? lastPoint = null;
-        var actDistanceM = 0.0;
-        this.Series = message.GpxTours[0].Segments
-            .Select(segment => new LineSeries<ObservablePoint>()
-            {
-                Values = segment.Points.Select(actPoint =>
-                {
-                    if (lastPoint == null)
-                    {
-                        lastPoint = actPoint;
-                        return new ObservablePoint(
-                            actDistanceM / 1000.0,
-                            actPoint.Elevation ?? 0.0);
-                    }
-
-                    actDistanceM += GeoCalculator.CalculateDistanceMeters(lastPoint, actPoint);
-                    lastPoint = actPoint;
-
-                    return new ObservablePoint(
-                        actDistanceM / 1000.0,
-                        actPoint.Elevation ?? 0.0);
-                }).ToArray(),
-                Fill = null,
-                GeometrySize = 0,
-                LineSmoothness = 0,
-                Stroke = new SolidColorPaint(
-                    SKColors.SteelBlue,
-                    3),
-                GeometryStroke = new SolidColorPaint(
-                    SKColors.SteelBlue,
-                    3)
-            })
-            .ToArray();
+        this.ProfileData = ElevationProfileData.FromTour(_selectedTour);
     }
 }
