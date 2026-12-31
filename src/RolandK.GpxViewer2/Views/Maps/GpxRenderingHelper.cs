@@ -63,6 +63,8 @@ public static class GpxRenderingHelper
         }
     };
 
+    private static readonly IStyle _directionArrowStyle = new DirectionArrowStyle();
+
     public static LineString? GpxWaypointsToMapsuiGeometry(
         this IReadOnlyList<GpxWaypoint> waypoints,
         int skipPointsCount)
@@ -97,7 +99,15 @@ public static class GpxRenderingHelper
         return _lineStringStyles[lineStringType];
     }
 
-    public static IStyle CreateLineStringStyleForTour(LoadedGpxFileTourInfo tour)
+    /// <summary>
+    /// Creates all styles for the given tour: The line itself and the direction arrows on top.
+    /// </summary>
+    public static IStyle[] CreateStylesForTour(LoadedGpxFileTourInfo tour)
+    {
+        return [CreateLineStringStyleForTour(tour), _directionArrowStyle];
+    }
+
+    private static IStyle CreateLineStringStyleForTour(LoadedGpxFileTourInfo tour)
     {
         var lineStringType = tour.RawTourExtensionData.State switch
         {

@@ -7,6 +7,7 @@ using Mapsui.Animations;
 using Mapsui.Layers;
 using Mapsui.Manipulations;
 using Mapsui.Nts;
+using Mapsui.Rendering.Skia;
 using Mapsui.Tiling;
 using RolandK.AvaloniaExtensions.Mvvm.Controls;
 using RolandK.AvaloniaExtensions.ViewServices.Base;
@@ -47,6 +48,11 @@ public partial class MapView : MvvmUserControl, IMapsViewService
 #pragma warning disable CS0067     // Event is part of the IViewService interface.
     public event EventHandler<ViewServiceRequestEventArgs>? ViewServiceRequest;
 #pragma warning restore CS0067
+
+    static MapView()
+    {
+        MapRenderer.RegisterStyleRenderer(typeof(DirectionArrowStyle), new DirectionArrowStyleRenderer());
+    }
 
     public MapView()
     {
@@ -94,7 +100,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                     var result = new GeometryFeatureWithMetadata()
                     {
                         Geometry = actSegment.Points.GpxWaypointsToMapsuiGeometry(this.GetTourPointsToSkip()),
-                        Styles = new[] { GpxRenderingHelper.CreateLineStringStyleForTour(actSegment.Tour) },
+                        Styles = GpxRenderingHelper.CreateStylesForTour(actSegment.Tour),
                         Tour = actSegment.Tour,
                         Points = actSegment.Points
                     };
@@ -150,10 +156,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 continue;
             }
 
-            featureWithMetadata.Styles = new[]
-            {
-                GpxRenderingHelper.CreateLineStringStyleForTour(featureWithMetadata.Tour)
-            };
+            featureWithMetadata.Styles = GpxRenderingHelper.CreateStylesForTour(featureWithMetadata.Tour);
 
             if (recreateLines)
             {
