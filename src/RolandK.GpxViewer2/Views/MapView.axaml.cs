@@ -31,9 +31,9 @@ public partial class MapView : MvvmUserControl, IMapsViewService
 
     private TourVisualizationDetailLevel? _lastDetailLevel;
 
-    private MemoryLayer _lineStringLayerForAll;
-    private MemoryLayer _lineStringLayerForSelection;
-    private MemoryLayer _detailLayerForSelection;
+    private readonly MemoryLayer _lineStringLayerForAll;
+    private readonly MemoryLayer _lineStringLayerForSelection;
+    private readonly MemoryLayer _markerLayer;
 
     private DateTimeOffset _lastPointerPressTimestamp = DateTimeOffset.MinValue;
 
@@ -62,12 +62,12 @@ public partial class MapView : MvvmUserControl, IMapsViewService
 
         _lineStringLayerForAll = new MemoryLayer();
         _lineStringLayerForSelection = new MemoryLayer();
-        _detailLayerForSelection = new MemoryLayer() { Style = null };
+        _markerLayer = new MemoryLayer() { Style = null };
 
         this.CtrlMap.Map.Layers.Add(OpenStreetMap.CreateTileLayer());
         this.CtrlMap.Map.Layers.Add(_lineStringLayerForSelection);
         this.CtrlMap.Map.Layers.Add(_lineStringLayerForAll);
-        this.CtrlMap.Map.Layers.Add(_detailLayerForSelection);
+        this.CtrlMap.Map.Layers.Add(_markerLayer);
         this.CtrlMap.Map.Navigator.RotationLock = true;
 
         this.CtrlMap.Map.Navigator.ViewportChanged += this.OnCtrlMap_Navigator_OnViewportChanged;
@@ -136,7 +136,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 return !existingGpxTours.Contains(feature.Tour);
             })
             .ToArray();
-        this.UpdateSelectionDetails();
+        this.UpdateMarkerLayer();
 
         this.CtrlMap.RefreshGraphics();
     }
@@ -187,7 +187,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                     featureWithMetadata.Points.GpxWaypointsToMapsuiGeometry(this.GetTourPointsToSkip());
             }
 
-            this.UpdateSelectionDetails();
+            this.UpdateMarkerLayer();
         }
     }
 
@@ -195,7 +195,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
     /// Synchronizes direction arrows and start / destination markers with the current selection.
     /// They have their own layer because selected lines are rendered below all other lines.
     /// </summary>
-    private void UpdateSelectionDetails()
+    private void UpdateMarkerLayer()
     {
         var selectedFeatures = _lineStringLayerForSelection.Features
             .OfType<GeometryFeatureWithMetadata>()
@@ -215,7 +215,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
             .Distinct()
             .SelectMany(GpxRenderingHelper.CreateMarkerFeaturesForTour);
 
-        _detailLayerForSelection.Features = arrowFeatures
+        _markerLayer.Features = arrowFeatures
             .Concat<IFeature>(markerFeatures)
             .ToArray();
     }
@@ -320,7 +320,7 @@ public partial class MapView : MvvmUserControl, IMapsViewService
                 })
                 .ToArray();
         }
-        this.UpdateSelectionDetails();
+        this.UpdateMarkerLayer();
 
         this.CtrlMap.RefreshGraphics();
     }

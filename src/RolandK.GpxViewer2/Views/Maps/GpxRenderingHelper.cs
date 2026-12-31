@@ -12,6 +12,11 @@ namespace RolandK.GpxViewer2.Views.Maps;
 
 public static class GpxRenderingHelper
 {
+    /// <summary>
+    /// Direction arrows and start / destination markers are hidden when zoomed out further than this resolution (world units per pixel).
+    /// </summary>
+    private const double SELECTION_DETAILS_MAX_RESOLUTION = 80;
+    
     private static readonly Dictionary<GpxTourLineStringType, IStyle> _lineStringStyles = new()
     {
         {
@@ -63,11 +68,6 @@ public static class GpxRenderingHelper
             }
         }
     };
-
-    /// <summary>
-    /// Direction arrows and start / destination markers are hidden when zoomed out further than this resolution (world units per pixel).
-    /// </summary>
-    private const double SELECTION_DETAILS_MAX_RESOLUTION = 80;
 
     private static readonly IStyle _directionArrowStyle = new DirectionArrowStyle
     {

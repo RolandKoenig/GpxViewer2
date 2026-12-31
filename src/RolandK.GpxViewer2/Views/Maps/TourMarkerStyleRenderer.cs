@@ -19,21 +19,21 @@ public class TourMarkerStyleRenderer : ISkiaStyleRenderer
     private const int CELLS_X = 5;
     private const int CELLS_Y = 3;
 
-    private static readonly SKColor _darkColor = new(40, 40, 40);
+    private static readonly SKColor s_darkColor = new(40, 40, 40);
 
-    private static readonly SKPaint _outlinePaint = new()
+    private static readonly SKPaint s_outlinePaint = new()
     {
         Style = SKPaintStyle.Stroke,
-        Color = _darkColor,
+        Color = s_darkColor,
         StrokeWidth = 2,
         StrokeJoin = SKStrokeJoin.Round,
         StrokeCap = SKStrokeCap.Round,
         IsAntialias = true
     };
 
-    private static readonly SKPaint _darkPaint = CreateFillPaint(_darkColor);
-    private static readonly SKPaint _whitePaint = CreateFillPaint(SKColors.White);
-    private static readonly SKPaint _startPaint = CreateFillPaint(new SKColor(0, 170, 60));
+    private static readonly SKPaint s_darkPaint = CreateFillPaint(s_darkColor);
+    private static readonly SKPaint s_whitePaint = CreateFillPaint(SKColors.White);
+    private static readonly SKPaint s_startPaint = CreateFillPaint(new SKColor(0, 170, 60));
 
     /// <inheritdoc />
     public bool Draw(
@@ -56,28 +56,28 @@ public class TourMarkerStyleRenderer : ISkiaStyleRenderer
         if (markerStyle.MarkerType == TourMarkerType.Start)
         {
             var flagRect = SKRect.Create(-flagWidth, -POLE_HEIGHT, flagWidth, flagHeight);
-            canvas.DrawRect(flagRect, _startPaint);
-            canvas.DrawRect(flagRect, _outlinePaint);
+            canvas.DrawRect(flagRect, s_startPaint);
+            canvas.DrawRect(flagRect, s_outlinePaint);
         }
         else
         {
             var flagRect = SKRect.Create(0, -POLE_HEIGHT, flagWidth, flagHeight);
-            canvas.DrawRect(flagRect, _whitePaint);
+            canvas.DrawRect(flagRect, s_whitePaint);
             for (var cellX = 0; cellX < CELLS_X; cellX++)
             {
                 for (var cellY = cellX % 2; cellY < CELLS_Y; cellY += 2)
                 {
                     canvas.DrawRect(
                         SKRect.Create(cellX * CELL_SIZE, -POLE_HEIGHT + cellY * CELL_SIZE, CELL_SIZE, CELL_SIZE),
-                        _darkPaint);
+                        s_darkPaint);
                 }
             }
-            canvas.DrawRect(flagRect, _outlinePaint);
+            canvas.DrawRect(flagRect, s_outlinePaint);
         }
 
-        canvas.DrawLine(0, 0, 0, -POLE_HEIGHT, _outlinePaint);
-        canvas.DrawCircle(0, 0, 4, _whitePaint);
-        canvas.DrawCircle(0, 0, 4, _outlinePaint);
+        canvas.DrawLine(0, 0, 0, -POLE_HEIGHT, s_outlinePaint);
+        canvas.DrawCircle(0, 0, 4, s_whitePaint);
+        canvas.DrawCircle(0, 0, 4, s_outlinePaint);
 
         canvas.Restore();
 
