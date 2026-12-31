@@ -12,10 +12,10 @@ Guidance for AI coding agents working in this repository.
  - Steps from plan phase (if any) are written to /specs/{feature-name}/plan.md
 
 ## Common Directories
- - `/.github/workflows` – CI/CD pipeline (build, test, container build, delivery)
+ - `/.github/workflows` – CI/CD pipeline (build, test)
  - `/src` – all source code and test projects
  - `/specs` – feature specs (see "Spec Driven Development")
- - `/scripts` – PowerShell scripts for build/test, Docker build/push, SBOM creation and prod deployment
+ - `/scripts` – PowerShell scripts for build/test/publish
 
 ## Common files
  - `Directory.Build.props` – shared C# settings for all projects (net10.0, nullable, TreatWarningsAsErrors)
