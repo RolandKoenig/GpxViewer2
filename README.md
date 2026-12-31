@@ -1,6 +1,6 @@
 # RolandK GPXviewer 2 <img src="assets/GPXviewer.svg" width="32" />
 ## About
-GPXviewer 2 is a cross-platform application to view .gpx (GPS Exchange Format) files. 
+RolandK GpxViewer 2 is a cross-platform application to view .gpx (GPS Exchange Format) files. 
 I started developing the inital Version 1 in preparation for a tour over the alps in summer 2021 (see https://github.com/RolandKoenig/GpxViewer). 
 My problem on Version 1 was the fact, that I based it on WPF. Because of that, the tool was only available on Windows.
 With Version 2 I migrated the project to Avalonia. This allows GPXviewer to run on most desktop operating systems out there.
@@ -14,7 +14,7 @@ I provide executables for Windows and macOS.
 ![alt text](assets/screenshots/screenshot_01_windows_1600x1000.png "RolandK GPXviewer 2 on Windows")
 
 ## Project is based on...
-GPXviewer is based on .Net 10 and the UI framework [Avalonia](https://github.com/AvaloniaUI/Avalonia).
+RolandK GpxViewer 2 is based on .NET 11 and the UI framework [Avalonia](https://github.com/AvaloniaUI/Avalonia).
 
 Furthermore the project is based on following technologies / projects:
  - [CommunityToolkit](https://github.com/CommunityToolkit/dotnet): .NET Community Toolkit is a collection of helpers and APIs that work for all .NET developers and are agnostic of any specific UI platform

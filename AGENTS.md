@@ -18,7 +18,7 @@ Guidance for AI coding agents working in this repository.
  - `/scripts` – PowerShell scripts for build/test/publish
 
 ## Common files
- - `Directory.Build.props` – shared C# settings for all projects (net10.0, nullable, TreatWarningsAsErrors)
+ - `Directory.Build.props` – shared C# settings for all projects (net11.0, nullable, TreatWarningsAsErrors)
  - `global.json` – pinned .NET SDK version; tests run on Microsoft.Testing.Platform
 
 
