@@ -33,3 +33,6 @@ GPXviewer 2 is a cross-platform application to view .gpx (GPS Exchange Format) f
 
 ## Licensed Avalonia tooling
 The Avalonia License is placed in AvaloniaLicense.local.props. This one is not pushed to the repository - every developer should have their own. Load features which require the license only if the license file is available.
+
+## Rules
+ - Never read or print AvaloniaLicense.local.props. Only check whether it exists.
