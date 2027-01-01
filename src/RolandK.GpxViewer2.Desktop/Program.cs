@@ -26,8 +26,12 @@ public static class Program
         }
     }
     
-    // ReSharper disable once MemberCanBePrivate.Global
-    public static AppBuilder BuildAvaloniaApp(string[] args)
+    // Parameterless overload, don't remove; used by visual designer.
+    // ReSharper disable once UnusedMember.Global
+    public static AppBuilder BuildAvaloniaApp()
+        => BuildAvaloniaApp([]);
+
+    private static AppBuilder BuildAvaloniaApp(string[] args)
         => AppBootstrapper.BuildAvaloniaApp(args)
 #if DEBUG
             .WithDeveloperTools();
