@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "deny": [
-      "Read(./AvaloniaLicense.local.props)",
-      "Edit(./AvaloniaLicense.local.props)"
-    ]
-  }
-}
