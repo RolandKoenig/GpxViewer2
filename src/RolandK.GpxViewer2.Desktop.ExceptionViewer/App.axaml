@@ -1,6 +1,6 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="RolandK.GpxViewer2.ExceptionViewer.App"
+             x:Class="RolandK.GpxViewer2.Desktop.ExceptionViewer.App"
              RequestedThemeVariant="Default"
              Name="RK GPXviewer 2">
     <Application.Styles>

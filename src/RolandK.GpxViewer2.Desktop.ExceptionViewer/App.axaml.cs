@@ -1,7 +1,7 @@
 using Avalonia.Markup.Xaml;
 using RolandK.AvaloniaExtensions.ExceptionHandling;
 
-namespace RolandK.GpxViewer2.ExceptionViewer;
+namespace RolandK.GpxViewer2.Desktop.ExceptionViewer;
 
 public partial class App : ExceptionViewerApplication
 {

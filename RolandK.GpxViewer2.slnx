@@ -6,7 +6,10 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="src/RolandK.GpxViewer2.ExceptionViewer/RolandK.GpxViewer2.ExceptionViewer.csproj" />
+  <Folder Name="/Starter/">
+    <Project Path="src/RolandK.GpxViewer2.Desktop/RolandK.GpxViewer2.Desktop.csproj" />
+    <Project Path="src\RolandK.GpxViewer2.Desktop.ExceptionViewer\RolandK.GpxViewer2.Desktop.ExceptionViewer.csproj" />
+  </Folder>
   <Project Path="src/RolandK.GpxViewer2.Tests/RolandK.GpxViewer2.Tests.csproj" />
   <Project Path="src/RolandK.GpxViewer2.UiTestToolkit/RolandK.GpxViewer2.UiTestToolkit.csproj" />
   <Project Path="src/RolandK.GpxViewer2.WindowsApp/RolandK.GpxViewer2.WindowsApp.wapproj" Type="c7167f0d-bc9f-4e6e-afe1-012c56b48db5">
