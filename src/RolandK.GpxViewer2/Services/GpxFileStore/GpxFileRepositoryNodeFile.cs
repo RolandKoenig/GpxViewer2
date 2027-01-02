@@ -1,6 +1,7 @@
 ﻿using RolandK.GpxViewer2.Model;
 using RolandK.GpxViewer2.ValueObjects;
 using RolandK.Formats.Gpx;
+using RolandK.GpxViewer2.Util;
 
 namespace RolandK.GpxViewer2.Services.GpxFileStore
 {
@@ -90,11 +91,10 @@ namespace RolandK.GpxViewer2.Services.GpxFileStore
             await Task.Run(() =>
             {
                 // Serialize completely before touching the file, so that an error can't destroy the original
-                using var buffer = new MemoryStream();
+                using var _ = ReusableMemoryStreams.Current.UseMemoryStream(out var buffer);
                 GpxFile.Save(_gpxFile.RawGpxFile, buffer);
-
-                // GpxFile.Save closes the stream, only ToArray is still allowed here
-                File.WriteAllBytes(this.FilePath.Path, buffer.ToArray());
+                
+                File.WriteAllBytes(this.FilePath.Path, buffer.GetBuffer().AsSpan(0, (int)buffer.Length));
             });
             _gpxFile.ContentsChanged = false;
         }
