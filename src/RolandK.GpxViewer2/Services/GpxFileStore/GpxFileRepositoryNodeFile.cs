@@ -93,7 +93,7 @@ namespace RolandK.GpxViewer2.Services.GpxFileStore
                 // Serialize completely before touching the file, so that an error can't destroy the original
                 using var _ = ReusableMemoryStreams.Current.UseMemoryStream(out var buffer);
                 GpxFile.Save(_gpxFile.RawGpxFile, buffer);
-                
+
                 File.WriteAllBytes(this.FilePath.Path, buffer.GetBuffer().AsSpan(0, (int)buffer.Length));
             });
             _gpxFile.ContentsChanged = false;
