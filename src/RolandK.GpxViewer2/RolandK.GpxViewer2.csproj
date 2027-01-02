@@ -13,7 +13,7 @@
         <PackageReference Include="RolandK.AvaloniaExtensions" Version="12.1.1" />
         <PackageReference Include="RolandK.AvaloniaExtensions.DependencyInjection" Version="12.1.1" />
         <PackageReference Include="RolandK.AvaloniaExtensions.ExceptionHandling" Version="12.1.1" />
-        <PackageReference Include="RolandK.Formats.Gpx" Version="1.0.1" />
+        <PackageReference Include="RolandK.Formats.Gpx" Version="2.0.0" />
         <PackageReference Include="RolandK.InProcessMessaging" Version="1.0.3" />
         <PackageReference Include="Svg.Controls.Skia.Avalonia" Version="12.2.0.2" />
     </ItemGroup>
