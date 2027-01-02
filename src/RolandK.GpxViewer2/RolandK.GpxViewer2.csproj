@@ -1,13 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-    <Import Project="../../AvaloniaLicense.local.props"
-            Condition="Exists('../../AvaloniaLicense.local.props')"/>
-    
-    <PropertyGroup>
-        <OutputType>WinExe</OutputType>
-        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
-        <ApplicationIcon>..\..\assets\GPXviewer.ico</ApplicationIcon>
-        <AssemblyName>RolandK GPXviewer 2</AssemblyName>
-    </PropertyGroup>
     
     <ItemGroup>
         <PackageReference Include="Avalonia" Version="12.2.2" />
@@ -25,14 +16,10 @@
         <PackageReference Include="RolandK.Formats.Gpx" Version="1.0.1" />
         <PackageReference Include="RolandK.InProcessMessaging" Version="1.0.3" />
         <PackageReference Include="Svg.Controls.Skia.Avalonia" Version="12.2.0.2" />
-        <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
-            <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
-            <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
-        </PackageReference>
-        <PackageReference Include="AvaloniaUI.DiagnosticsSupport.HotReload" Version="1.0.1" Condition="Exists('../../AvaloniaLicense.local.props')">
-            <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
-            <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
-        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\RolandK.GpxViewer2.UiTestToolkit\RolandK.GpxViewer2.UiTestToolkit.csproj" />
     </ItemGroup>
     
     <ItemGroup>
@@ -47,9 +34,4 @@
       </AvaloniaResource>
     </ItemGroup>
     
-    <ItemGroup>
-      <PackageReference Include="Avalonia.Headless" Version="12.2.2" />
-      <ProjectReference Include="..\RolandK.GpxViewer2.ExceptionViewer\RolandK.GpxViewer2.ExceptionViewer.csproj" />
-      <ProjectReference Include="..\RolandK.GpxViewer2.UiTestToolkit\RolandK.GpxViewer2.UiTestToolkit.csproj" />
-    </ItemGroup>
 </Project>

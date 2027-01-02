@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+        <ApplicationIcon>..\..\assets\GPXviewer.ico</ApplicationIcon>
+        <AssemblyName>RolandK GPXviewer 2</AssemblyName>
+    </PropertyGroup>
+    
+    <ItemGroup>
+        <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+            <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+            <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="AvaloniaUI.DiagnosticsSupport.HotReload" Version="1.0.1" Condition="$(AVALONIA_LICENSE_KEY) != ''">
+            <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+            <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\RolandK.GpxViewer2.Desktop.ExceptionViewer\RolandK.GpxViewer2.Desktop.ExceptionViewer.csproj" />
+      <ProjectReference Include="..\RolandK.GpxViewer2\RolandK.GpxViewer2.csproj" />
+    </ItemGroup>
+    
+</Project>

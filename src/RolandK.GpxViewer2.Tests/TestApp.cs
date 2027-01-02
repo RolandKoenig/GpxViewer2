@@ -24,7 +24,7 @@ public static class TestApp
         OsCheckerMock.ClearSubstitute();
     }
     
-    public static AppBuilder BuildAvaloniaApp() => Program.BuildAvaloniaApp()
+    public static AppBuilder BuildAvaloniaApp() => AppBootstrapper.BuildAvaloniaApp()
         .UseDependencyInjection(services =>
         {
             Reset();

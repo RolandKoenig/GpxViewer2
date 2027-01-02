@@ -11,54 +11,25 @@ using Microsoft.Extensions.DependencyInjection;
 using Optris.Icons.Avalonia;
 using Optris.Icons.Avalonia.FontAwesome;
 using RolandK.AvaloniaExtensions.DependencyInjection;
-using RolandK.AvaloniaExtensions.ExceptionHandling;
 using RolandK.Formats.Gpx;
 using RolandK.InProcessMessaging;
 
 namespace RolandK.GpxViewer2;
 
-public static class Program
+public static class AppBootstrapper
 {
-    // Initialization code. Don't use any Avalonia, third-party APIs or any
-    // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
-    // yet and stuff might break.
-    [STAThread]
-    public static int Main(string[] args)
+    public static void ConfigureGpxFileLoadingAndSaving()
     {
-        try
-        {
-            BuildAvaloniaApp(args)
-#if DEBUG
-                // Only attached here because UI tests set up the application multiple times per process
-                .WithDeveloperTools()
-#endif
-                .StartWithClassicDesktopLifetime(args);
-            return 0;
-        }
-        catch (Exception ex)
-        {
-            GlobalErrorReporting.TryShowBlockingGlobalExceptionDialogInAnotherProcess(
-                ex,
-                ".RKGpxViewer2",
-                "RolandK.GpxViewer2.ExceptionViewer");
-            throw;
-        }
-    }
-
-    // Avalonia configuration, don't remove; also used by visual designer.
-    // ReSharper disable once MemberCanBePrivate.Global
-    public static AppBuilder BuildAvaloniaApp()
-        => BuildAvaloniaApp([]);
-    
-    private static AppBuilder BuildAvaloniaApp(params string[] args)
-    {
-        IconProvider.Current
-            .Register<FontAwesomeIconProvider>();
-
         // Register GpxFile extensions
         GpxFile.RegisterExtensionType(typeof(TrackExtension));
         GpxFile.RegisterExtensionType(typeof(RouteExtension));
         GpxFile.RegisterNamespace("rkgpxv", "http://gpxviewer.rolandk.net/");
+    }
+    
+    public static AppBuilder BuildAvaloniaApp(params string[] args)
+    {
+        IconProvider.Current
+            .Register<FontAwesomeIconProvider>();
 
         return AppBuilder.Configure<App>()
             .UsePlatformDetect()
