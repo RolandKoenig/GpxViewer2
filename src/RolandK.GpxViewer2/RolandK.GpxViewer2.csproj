@@ -17,6 +17,10 @@
         <PackageReference Include="RolandK.InProcessMessaging" Version="1.0.3" />
         <PackageReference Include="Svg.Controls.Skia.Avalonia" Version="12.2.0.2" />
     </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\RolandK.GpxViewer2.UiTestToolkit\RolandK.GpxViewer2.UiTestToolkit.csproj" />
+    </ItemGroup>
     
     <ItemGroup>
       <AvaloniaResource Include="..\..\assets\GPXviewer.svg">
@@ -30,8 +34,4 @@
       </AvaloniaResource>
     </ItemGroup>
     
-    <ItemGroup>
-      <PackageReference Include="Avalonia.Headless" Version="12.2.2" />
-      <ProjectReference Include="..\RolandK.GpxViewer2.UiTestToolkit\RolandK.GpxViewer2.UiTestToolkit.csproj" />
-    </ItemGroup>
 </Project>
